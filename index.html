@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guesstimates from Zero: A Hands-on Beginner Guide</title>
+<meta name="description" content="An interactive beginner guide to guesstimate (estimation) questions: terminology, number skills, a step-by-step framework, worked examples, drills and practice questions.">
+<style>
+:root{
+  --bg:#faf7f2;--card:#ffffff;--ink:#1d2433;--muted:#5b6475;--line:#e6dfd3;
+  --accent:#0f766e;--accent-ink:#ffffff;--accent-soft:#d9f2ee;
+  --amber:#b45309;--amber-soft:#fdebd0;--bad:#b42318;--bad-soft:#fde4e1;--good:#067647;--good-soft:#dcf5e6;
+  --shadow:0 1px 2px rgba(20,20,20,.05),0 6px 18px rgba(20,20,20,.05);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+[data-theme="dark"]{
+  --bg:#12161d;--card:#1a202a;--ink:#e8ecf3;--muted:#9aa5b8;--line:#2c3544;
+  --accent:#2dd4bf;--accent-ink:#06201d;--accent-soft:#12403c;
+  --amber:#fbbf24;--amber-soft:#3a2d10;--bad:#ff8a80;--bad-soft:#3d1c19;--good:#6ee7a0;--good-soft:#123423;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:16.5px}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5vw,3rem)}
+h2{font-size:clamp(1.55rem,3.2vw,2.1rem);margin-top:0}
+h3{font-size:1.2rem;margin-top:1.4em}
+p{margin:.6em 0}
+a{color:var(--accent)}
+code,.mono{font-family:var(--mono);font-size:.92em}
+code{background:var(--accent-soft);padding:.1em .4em;border-radius:5px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.1rem;white-space:nowrap}
+.brand span{color:var(--accent)}
+.prog{flex:1;min-width:80px}
+.prog small{display:block;color:var(--muted);font-size:.75rem;line-height:1.1;margin-bottom:3px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.icon-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 11px}
+#menuBtn{display:none}
+@media (max-width:520px){.top{gap:8px;padding:10px 10px}.brand{font-size:.95rem;white-space:normal;line-height:1.1}.prog small{font-size:.7rem}.icon-btn{padding:7px 9px}}
+
+/* layout */
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:1220px;margin:0 auto;padding:22px 18px 80px}
+nav#nav{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding-right:6px}
+nav#nav a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);padding:8px 10px;border-radius:10px;font-size:.95rem}
+nav#nav a:hover{background:var(--accent-soft)}
+nav#nav a.active{background:var(--accent);color:var(--accent-ink);font-weight:600}
+nav#nav a .n{width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:.75rem;flex:none;opacity:.85}
+nav#nav a.seen .n{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+nav#nav a.active.seen .n{background:transparent;color:inherit;border-color:currentColor}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);padding-left:12px;padding-right:12px}
+  #menuBtn{display:block}
+  nav#nav{display:none;position:fixed;top:60px;left:0;right:0;background:var(--card);z-index:49;border-bottom:1px solid var(--line);padding:10px 14px;max-height:calc(100vh - 60px);box-shadow:var(--shadow)}
+  nav#nav.open{display:block}
+}
+
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3.4vw,34px);margin-bottom:24px;box-shadow:var(--shadow)}
+.kicker{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+.lead{font-size:1.12rem;color:var(--muted)}
+.callout{border-left:5px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+.callout.warn{border-color:var(--amber);background:var(--amber-soft)}
+.callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+.callout strong:first-child{display:block;margin-bottom:2px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tile{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.tile h4{margin:0 0 4px;font-size:1rem}
+.tile p{margin:.2em 0;color:var(--muted);font-size:.95rem}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);letter-spacing:.03em}
+.pill.easy{background:var(--good-soft);color:var(--good)}
+.pill.med{background:var(--amber-soft);color:var(--amber)}
+.pill.work{background:#e6e4fb;color:#4338ca}
+[data-theme="dark"] .pill.work{background:#2a2754;color:#a5b4fc}
+
+.btn{border:0;background:var(--accent);color:var(--accent-ink);padding:9px 16px;border-radius:10px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.small{padding:5px 11px;font-size:.88rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input[type=text],input[type=number],input[type=search],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--accent)}
+details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0;background:var(--bg)}
+details>summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸";color:var(--accent);transition:transform .2s;flex:none}
+details[open]>summary::before{transform:rotate(90deg)}
+details[open]{padding-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
+.tablewrap{overflow-x:auto}
+.formula{font-family:var(--mono);background:var(--accent-soft);padding:10px 14px;border-radius:10px;overflow-x:auto;margin:10px 0;font-size:.95rem}
+.out{font-family:var(--serif);font-size:1.9rem;font-weight:700;color:var(--accent)}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;border-radius:99px}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* glossary */
+.term{border:1px solid var(--line);border-radius:14px;padding:12px 15px;background:var(--bg)}
+.term h4{margin:0 0 3px;font-size:1.02rem;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.term p{margin:.25em 0;font-size:.95rem}
+.term .eg{color:var(--muted);font-size:.9rem}
+.term.known{opacity:.62}
+.known-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;font-size:.75rem;padding:2px 8px;white-space:nowrap}
+.term.known .known-btn{background:var(--good-soft);color:var(--good);border-color:var(--good)}
+
+/* step game */
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.scard{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;border-radius:12px;text-align:left;max-width:100%}
+.scard.done{background:var(--good-soft);border-color:var(--good);cursor:default}
+.scard.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ordered{display:flex;gap:8px;flex-wrap:wrap}
+
+/* stepper */
+.stepper{counter-reset:s}
+.st{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--bg)}
+.st.locked{display:none}
+.st h4{margin:0 0 4px}
+.st h4::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.85rem;margin-right:9px}
+.slider{margin:10px 0}
+.slider label{display:flex;justify-content:space-between;font-size:.92rem}
+.slider label b{color:var(--accent);font-family:var(--mono)}
+
+/* workbench */
+.wb-row{display:grid;grid-template-columns:minmax(120px,2.3fr) 78px minmax(90px,1.2fr) 44px 34px;gap:8px;align-items:center;margin:7px 0}
+.wb-head{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.wb-row .x{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;height:36px}
+@media (max-width:620px){.wb-row{grid-template-columns:1fr 66px 1fr 36px 30px}}
+
+/* practice */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--bg)}
+.q.done{border-color:var(--good)}
+.q h4{margin:6px 0;font-family:var(--sans);font-size:1.05rem}
+.hint{background:var(--amber-soft);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.model{background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.95rem}
+
+/* quiz */
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;margin:7px 0}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.fb{padding:8px 12px;border-radius:10px;margin-top:8px;font-size:.95rem;background:var(--accent-soft)}
+
+.check{display:flex;gap:10px;align-items:flex-start;margin:7px 0}
+.check input{margin-top:6px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.big-num{font-family:var(--serif);font-size:2.2rem;font-weight:700;color:var(--accent);line-height:1}
+.statrow{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0}
+.statrow div small{display:block;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+@media print{.top,nav#nav,.btn,.tabs,button{display:none!important}.layout{display:block}section.sec{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <button class="icon-btn" id="menuBtn" aria-label="Open section menu" aria-expanded="false">☰</button>
+  <div class="brand">Guesstimates <span>from Zero</span></div>
+  <div class="prog">
+    <small id="progText">Visited 0 of 13</small>
+    <div class="bar" role="progressbar" aria-label="Guide progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progBar"></i></div>
+  </div>
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Light / dark">🌓</button>
+</header>
+
+<div class="layout">
+<nav id="nav" aria-label="Guide sections"></nav>
+
+<main>
+
+<!-- 1 START -->
+<section class="sec" id="start" data-title="Start here">
+  <div class="kicker">Welcome</div>
+  <h1>Guesstimates, from zero</h1>
+  <p class="lead">A guesstimate is a question like <em>“How many cups of tea does Bangalore drink in a day?”</em> You are not expected to know the answer. You are expected to <strong>reason your way to a sensible number, out loud</strong>.</p>
+
+  <div class="callout">
+    <strong>The golden rule</strong>
+    The final number is rarely what gets judged. Interviewers look at how you break the problem down, how reasonable your assumptions are and whether you check your result. Accuracy matters far less than a clear, structured path.
+  </div>
+
+  <h3>What the person asking is really checking</h3>
+  <div class="grid g3">
+    <div class="tile"><h4>1. Structure</h4><p>Can you turn a vague, huge question into small, answerable pieces?</p></div>
+    <div class="tile"><h4>2. Sensible assumptions</h4><p>Do your numbers (population, how often, how much) feel realistic?</p></div>
+    <div class="tile"><h4>3. Comfortable maths</h4><p>Can you multiply, divide and use percentages calmly, with rounded numbers?</p></div>
+    <div class="tile"><h4>4. Sanity check</h4><p>Do you notice when an answer is absurd, and fix it?</p></div>
+    <div class="tile"><h4>5. Communication</h4><p>Do you explain each step so the listener can follow and correct you?</p></div>
+    <div class="tile"><h4>6. Calm under ambiguity</h4><p>Do you stay steady when nobody gives you the data?</p></div>
+  </div>
+
+  <h3>How to use this guide</h3>
+  <ol>
+    <li>Go top to bottom. Each section builds on the last (about 4–6 hours in total, best spread over a week).</li>
+    <li>Do the interactive parts: the glossary, the converter, the drills, the calculator and the practice questions. Reading alone will not build the skill.</li>
+    <li>Your progress and notes are saved in this browser only, so they stay on your device.</li>
+  </ol>
+  <div class="callout warn">
+    <strong>About the numbers in this guide</strong>
+    Population figures and similar “facts” are rounded rule-of-thumb values meant to make mental maths easy. In a real interview, always say them out loud as <em>assumptions</em> (“I’ll assume about 12 million people in Bangalore”), never as exact facts.
+  </div>
+</section>
+
+<!-- 2 TERMS -->
+<section class="sec" id="terms" data-title="Key terminology">
+  <div class="kicker">Step 1</div>
+  <h2>Key terminology</h2>
+  <p class="lead">Learn these words first. They show up in every guesstimate and every case study. Tap “Got it” on the ones you already understand, and use search to find a term.</p>
+  <div class="row" style="margin:12px 0">
+    <input type="search" id="termSearch" placeholder="Search a term…" aria-label="Search glossary" style="max-width:340px">
+    <span class="muted small" id="termCount"></span>
+  </div>
+  <div class="grid g2" id="termGrid"></div>
+</section>
+
+<!-- 3 NUMBERS -->
+<section class="sec" id="numbers" data-title="Number toolkit">
+  <div class="kicker">Step 2</div>
+  <h2>Your number toolkit</h2>
+  <p class="lead">Most mistakes in guesstimates are not logic mistakes, they are zero-counting mistakes. This section fixes that.</p>
+
+  <h3>Indian vs international number systems</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Indian</th><th>Digits</th><th>International</th></tr>
+    <tr><td>1 thousand</td><td>1,000</td><td>1 thousand</td></tr>
+    <tr><td>1 lakh = 100 thousand</td><td>1,00,000</td><td>0.1 million</td></tr>
+    <tr><td>10 lakh</td><td>10,00,000</td><td>1 million</td></tr>
+    <tr><td>1 crore = 100 lakh</td><td>1,00,00,000</td><td>10 million</td></tr>
+    <tr><td>100 crore</td><td>1,00,00,00,000</td><td>1 billion</td></tr>
+  </table></div>
+  <div class="callout"><strong>Two conversions to memorise</strong>1 crore = 10 million &nbsp;|&nbsp; 100 crore = 1 billion. India’s population is therefore about <b>146 crore = 1.46 billion</b>.</div>
+
+  <h3>Try the converter</h3>
+  <div class="grid g2">
+    <div>
+      <label for="convIn" class="small muted">Type a number (you can use commas)</label>
+      <input type="text" id="convIn" value="13500000" inputmode="decimal">
+      <div class="row" style="margin-top:8px">
+        <button class="btn ghost small" data-conv="1200000">12 lakh</button>
+        <button class="btn ghost small" data-conv="135000000">13.5 crore</button>
+        <button class="btn ghost small" data-conv="1460000000">India</button>
+      </div>
+    </div>
+    <div class="tile" id="convOut" aria-live="polite"></div>
+  </div>
+
+  <h3>Reference numbers worth remembering</h3>
+  <p class="muted small">All approximate. Rounded on purpose so the maths stays easy. State them as assumptions.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Quantity</th><th>Rule-of-thumb value</th><th>Note</th></tr>
+    <tr><td>India population (2025)</td><td>≈ 146 crore (1.46 billion)</td><td>UN and Worldometers figures are about 1.46 billion. For quick maths, 1.4 or 1.5 billion is fine if you say so.</td></tr>
+    <tr><td>Urban share of India</td><td>≈ 37%</td><td>So rural is about 63%.</td></tr>
+    <tr><td>Median age</td><td>≈ 29 years</td><td>A young country: roughly a quarter of people are under 15.</td></tr>
+    <tr><td>Household size</td><td>≈ 4 to 5 people</td><td>Older national surveys put the average near 4.8. Using 4 or 5 keeps division simple.</td></tr>
+    <tr><td>Bengaluru city population</td><td>≈ 12 to 13 million (1.2 to 1.3 crore)</td><td>Different sources differ by definition of “city”. Say which you use.</td></tr>
+    <tr><td>States and UTs</td><td>28 states, 8 union territories</td><td></td></tr>
+    <tr><td>Time</td><td>365 days, 52 weeks, 8,760 hours/year</td><td>A day has 86,400 seconds, and many people just use 1 lakh (100,000) for easy maths.</td></tr>
+    <tr><td>Working days</td><td>≈ 250 days per year, ≈ 22 per month</td><td>Offices, schools and banks differ. Say what you assume.</td></tr>
+  </table></div>
+
+  <h3>Mental-maths tricks</h3>
+  <div class="grid g2">
+    <div class="tile"><h4>Count zeros separately</h4><p><code>30 lakh × 4</code>: do 3 × 4 = 12, then attach “ten lakh”: 120 lakh = 1.2 crore.</p></div>
+    <div class="tile"><h4>Percentages from 10%</h4><p>10% = divide by 10. 5% = half of that. 20% = double it. 15% = 10% + 5%.</p></div>
+    <div class="tile"><h4>Round to friendly numbers</h4><p>13.5 → 14 or 13? Round one up and one down so errors cancel out. Say that you are rounding.</p></div>
+    <div class="tile"><h4>× 25 and ÷ 5</h4><p>× 25 = ÷ 4 then × 100. ÷ 5 = × 2 then ÷ 10.</p></div>
+  </div>
+  <div class="callout warn"><strong>Beware false precision</strong>Writing 13,497,321 cups when your first number was a guess looks silly. Round your final answer (“about 1.3 crore”) and keep to two significant figures at most.</div>
+</section>
+
+<!-- 4 FRAMEWORK -->
+<section class="sec" id="framework" data-title="The 5-step framework">
+  <div class="kicker">Step 3</div>
+  <h2>The 5-step framework</h2>
+  <p class="lead">Every guesstimate can be solved with the same five moves. Different coaches name them slightly differently (for example Clarify, Map, Calculate, Validate), but the idea is identical.</p>
+
+  <details open><summary>1. Clarify: what exactly are we counting?</summary>
+    <p>Pin down <strong>what</strong> (which product or event), <strong>where</strong> (city, India, one office), <strong>when</strong> (per day, per year) and <strong>who</strong> (everyone, or only some people). Ask 1 or 2 quick questions, or state your own interpretation and move on.</p>
+    <p class="muted small">Example: “Cups of tea in Bangalore” → “Per day, across the city, at homes, stalls and offices, one cup is about 100 ml. Is that fine?”</p>
+  </details>
+  <details><summary>2. Structure: write the equation before any numbers</summary>
+    <p>Break the answer into multiplied pieces. Pick the simplest equation that works.</p>
+    <div class="formula">Cups per day = People × Share who drink tea × Cups per drinker per day</div>
+    <p>If different groups behave differently, <em>segment</em> them (for example adults and children), and make sure the groups do not overlap and do not miss anyone.</p>
+  </details>
+  <details><summary>3. Assumptions: give every unknown a number and a reason</summary>
+    <p>For each piece, say the number <em>and why</em>. “About 75% of people are adults, since roughly a quarter of India is under 15.” If you are unsure, pick a reasonable value, say it is an assumption, and move on. Interviewers expect this.</p>
+  </details>
+  <details><summary>4. Calculate: slowly, with rounded numbers</summary>
+    <p>Round to friendly values, write each intermediate result, and keep track of units (people, cups, rupees, per day). Say your steps aloud.</p>
+  </details>
+  <details><summary>5. Sanity-check: does the result feel right?</summary>
+    <p>Convert the answer into something familiar. Cups per person per day? Households per shop? Compare against a benchmark you know. If it is absurd, find the weak assumption, fix it and say what you changed. Finish by giving the answer as a <strong>range</strong> and naming the assumption you trust least.</p>
+  </details>
+
+  <h3>Game: put the steps in order</h3>
+  <p class="muted">Click the steps in the order you would do them. Shuffled every time.</p>
+  <div class="cards" id="stepCards"></div>
+  <div class="ordered" id="stepOrdered"></div>
+  <p id="stepMsg" aria-live="polite" class="small"></p>
+  <button class="btn ghost small" id="stepReset">Shuffle again</button>
+</section>
+
+<!-- 5 APPROACHES -->
+<section class="sec" id="approaches" data-title="Approaches & segmentation">
+  <div class="kicker">Step 4</div>
+  <h2>Choosing your approach</h2>
+  <p class="lead">There is more than one valid route to the same number. Learn the four common ones and when each fits.</p>
+  <div class="tabs" role="tablist" id="apTabs"></div>
+  <div id="apBody" class="tile" role="tabpanel" aria-live="polite"></div>
+  <h3>Segmentation done right (“MECE”)</h3>
+  <div class="grid g2">
+    <div class="tile"><h4>✅ Good segments</h4><p>Urban / Rural. Age: under 15, 15–60, above 60. Income: low / middle / high. Each person lands in exactly one group.</p></div>
+    <div class="tile"><h4>❌ Overlapping segments</h4><p>“Students, working people, women.” A working woman is counted twice, and a retired man is counted nowhere.</p></div>
+  </div>
+  <div class="callout"><strong>Tip</strong>Use only 2 to 4 segments. More segments mean more guesses and more chances to get lost.</div>
+</section>
+
+<!-- 6 EXAMPLE -->
+<section class="sec" id="example" data-title="Worked example">
+  <div class="kicker">Step 5</div>
+  <h2>Worked example: tea in Bangalore</h2>
+  <p class="lead">Question: <strong>“How many cups of tea are consumed in Bangalore every day?”</strong> Reveal one step at a time, and try to think of your own number <em>before</em> you click “Next”.</p>
+
+  <div class="stepper" id="ex">
+    <div class="st" data-i="0">
+      <h4>Clarify</h4>
+      <p>“I’ll count all tea (homes, stalls, offices), in small cups of about 100 ml, for Bengaluru city, on an average day.”</p>
+    </div>
+    <div class="st locked" data-i="1">
+      <h4>Structure</h4>
+      <div class="formula">Cups/day = Population × Adult share × Share of adults who drink tea × Cups per drinker</div>
+      <p class="muted small">Why adults only? It makes the assumptions easier to defend. I’ll treat children’s tea as negligible and say so.</p>
+    </div>
+    <div class="st locked" data-i="2">
+      <h4>Assumptions (move the sliders)</h4>
+      <div class="slider"><label for="s1">Population of Bangalore <b id="v1"></b></label><input type="range" id="s1" min="8" max="16" step="0.5" value="12"></div>
+      <div class="slider"><label for="s2">Adults (15+) as share of people <b id="v2"></b></label><input type="range" id="s2" min="60" max="90" step="1" value="75"></div>
+      <div class="slider"><label for="s3">Adults who drink tea <b id="v3"></b></label><input type="range" id="s3" min="20" max="90" step="1" value="60"></div>
+      <div class="slider"><label for="s4">Cups per drinker per day <b id="v4"></b></label><input type="range" id="s4" min="1" max="5" step="0.5" value="2.5"></div>
+      <p class="muted small">Reasoning to say aloud: about 1.2 crore people; roughly a quarter of India is under 15; a lot of adults drink tea, but Bangalore also loves coffee, so I’ll go lower than I would for the north; many people have 2 to 3 cups.</p>
+    </div>
+    <div class="st locked" data-i="3">
+      <h4>Calculate</h4>
+      <div class="statrow">
+        <div><small>Answer</small><span class="big-num" id="exRes"></span></div>
+        <div><small>In words</small><b id="exWords"></b></div>
+      </div>
+      <p class="mono small" id="exMath"></p>
+    </div>
+    <div class="st locked" data-i="4">
+      <h4>Sanity-check and range</h4>
+      <p id="exSanity"></p>
+      <p id="exRange"></p>
+      <p class="muted small">“The assumption I trust least is the share of adults who drink tea, because I haven’t checked it. If it is wrong, my answer moves the most.”</p>
+    </div>
+  </div>
+  <div class="row"><button class="btn" id="exNext">Next step →</button><button class="btn ghost" id="exReset">Start over</button></div>
+</section>
+
+<!-- 7 DRILLS -->
+<section class="sec" id="drills" data-title="Mental-maths drills">
+  <div class="kicker">Step 6</div>
+  <h2>Mental-maths drills</h2>
+  <p class="lead">Estimate the answer in your head. Anything within <strong>10%</strong> of the exact value counts as correct, because the goal is speed and the right number of zeros. Give your answer as a plain number in the unit shown.</p>
+  <div class="tile">
+    <p class="small muted" id="drillMeta"></p>
+    <p style="font-size:1.35rem;font-family:var(--serif);margin:6px 0" id="drillQ"></p>
+    <div class="row">
+      <input type="number" id="drillIn" step="any" placeholder="Your answer" style="max-width:200px" aria-label="Your answer">
+      <button class="btn" id="drillCheck">Check</button>
+      <button class="btn ghost" id="drillSkip">Skip</button>
+    </div>
+    <p id="drillFb" aria-live="polite" style="min-height:2.4em"></p>
+  </div>
+</section>
+
+<!-- 8 WORKBENCH -->
+<section class="sec" id="workbench" data-title="Estimation calculator">
+  <div class="kicker">Step 7</div>
+  <h2>Estimation calculator</h2>
+  <p class="lead">Build any guesstimate as a chain of multiplications and divisions. Type values like <code>12m</code>, <code>3 lakh</code>, <code>2cr</code>, <code>60%</code> or <code>2.5</code>. Tick “?” on the numbers you are unsure about to see a range.</p>
+  <div class="row" style="margin-bottom:8px">
+    <span class="small muted">Load an example:</span>
+    <button class="btn ghost small" data-preset="tea">Tea in Bangalore</button>
+    <button class="btn ghost small" data-preset="water">Water for a workshop</button>
+    <button class="btn ghost small" data-preset="paper">Office paper</button>
+    <button class="btn ghost small" data-preset="blank">Blank</button>
+  </div>
+  <div class="wb-row wb-head"><span>Quantity</span><span>Step</span><span>Value</span><span>?</span><span></span></div>
+  <div id="wbRows"></div>
+  <div class="row" style="margin:8px 0"><button class="btn ghost small" id="wbAdd">+ Add a step</button></div>
+  <div class="slider"><label for="wbU">How unsure are the “?” numbers? <b id="wbUv"></b></label><input type="range" id="wbU" min="0" max="50" step="5" value="20"></div>
+  <div class="tile" aria-live="polite">
+    <div class="statrow">
+      <div><small>Result</small><span class="big-num" id="wbRes">–</span></div>
+      <div><small>In words</small><b id="wbWords">–</b></div>
+      <div><small>Plausible range</small><b id="wbRange">–</b></div>
+    </div>
+    <div class="row small"><label for="wbBase">Sanity check: divide by</label><input type="text" id="wbBase" value="12m" style="max-width:120px" aria-label="Divide result by"><span id="wbPer" class="muted"></span></div>
+  </div>
+</section>
+
+<!-- 9 PRACTICE -->
+<section class="sec" id="practice" data-title="Practice questions">
+  <div class="kicker">Step 8</div>
+  <h2>Practice questions</h2>
+  <p class="lead">Solve each one on paper or in the notes box using the 5 steps. Use hints only after a real attempt. The “model structure” shows how to set it up, but deliberately not a final number, because the point is your own reasoning.</p>
+  <div class="callout">
+    <strong>Self-review checklist (use after every question)</strong>
+    <div class="check"><input type="checkbox" data-chk="0" id="c0"><label for="c0">I clarified what, where, when and who.</label></div>
+    <div class="check"><input type="checkbox" data-chk="1" id="c1"><label for="c1">I wrote the equation before using numbers.</label></div>
+    <div class="check"><input type="checkbox" data-chk="2" id="c2"><label for="c2">Every number has a reason, said as an assumption.</label></div>
+    <div class="check"><input type="checkbox" data-chk="3" id="c3"><label for="c3">I rounded, and kept track of units.</label></div>
+    <div class="check"><input type="checkbox" data-chk="4" id="c4"><label for="c4">I sanity-checked and gave a range.</label></div>
+  </div>
+  <div class="row"><b id="pracCount"></b><div class="row" id="pracFilter"></div></div>
+  <div id="pracList"></div>
+</section>
+
+<!-- 10 QUIZ -->
+<section class="sec" id="quiz" data-title="Self-check quiz">
+  <div class="kicker">Step 9</div>
+  <h2>Self-check quiz</h2>
+  <p class="lead">Ten quick questions on everything above. You get an explanation after each answer.</p>
+  <div id="quizBox"></div>
+  <div class="tile" id="quizEnd" style="display:none">
+    <div class="statrow"><div><small>Your score</small><span class="big-num" id="quizScore"></span></div><div><small>Best so far</small><b id="quizBest"></b></div></div>
+    <p id="quizMsg"></p>
+    <button class="btn" id="quizRetry">Try again</button>
+  </div>
+</section>
+
+<!-- 11 MISTAKES -->
+<section class="sec" id="mistakes" data-title="Mistakes & how to speak">
+  <div class="kicker">Step 10</div>
+  <h2>Common mistakes and how to speak your answer</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Mistake</th><th>Do this instead</th></tr>
+    <tr><td>Starting to calculate immediately</td><td>Pause, clarify, and write the equation first.</td></tr>
+    <tr><td>Too few assumptions (“one big guess”)</td><td>Break into 3 or 4 smaller guesses. Small guesses are easier to defend.</td></tr>
+    <tr><td>Going silent while thinking</td><td>Narrate your steps. A quiet 10 seconds is fine, but ask for a moment first.</td></tr>
+    <tr><td>Overlapping or missing segments</td><td>Check that each person belongs to exactly one group.</td></tr>
+    <tr><td>Pretending numbers are exact</td><td>Say “I’ll assume…” and round the final answer.</td></tr>
+    <tr><td>No sanity check</td><td>Always convert to per-person, per-household or per-shop and compare to common sense.</td></tr>
+    <tr><td>Zero-counting errors (lakh vs crore)</td><td>Say the units aloud at every step and re-check powers of ten.</td></tr>
+    <tr><td>Freezing after an error</td><td>Fine to slip. Say “let me recheck that”, fix it aloud and continue.</td></tr>
+    <tr><td>Asking too many questions</td><td>Ask what truly changes the answer. If an assumption is easy, just make it.</td></tr>
+  </table></div>
+
+  <h3>A script you can reuse</h3>
+  <div class="formula" id="script" style="white-space:pre-wrap">“Let me make sure I understand: we want to estimate [WHAT] in [WHERE] per [TIME]. Is that right?
+
+I’ll structure it as: [EQUATION].
+
+Assumptions: [A] is about [number] because [reason]. [B] is about [number] because [reason].
+
+So: [step-by-step calculation, rounding as I go]. That gives about [answer].
+
+Sanity check: that works out to [per-person / per-household figure], which seems [reasonable / high / low] because [reason].
+
+I’d say the answer is between [low] and [high]. The assumption I’m least sure about is [X].”</div>
+  <button class="btn small" id="copyScript">Copy script</button> <span class="small muted" id="copyMsg"></span>
+</section>
+
+<!-- 12 WORK -->
+<section class="sec" id="work" data-title="Estimating at work">
+  <div class="kicker">Step 11</div>
+  <h2>Why this matters in a real program role</h2>
+  <p class="lead">Guesstimates are not just interview puzzles. In a program or operations job you use the same skill almost daily, usually when exact data is not available yet.</p>
+  <div class="grid g3">
+    <div class="tile"><h4>Planning an event</h4><p>How many seats, meals, water bottles or kits do we need for 300 participants over 2 days?</p></div>
+    <div class="tile"><h4>Sizing a program</h4><p>If we want to reach 50,000 people in 100 villages, roughly how many field visits and staff do we need?</p></div>
+    <div class="tile"><h4>Budgeting</h4><p>Units needed × cost per unit × a small buffer gives a first-pass budget to discuss.</p></div>
+    <div class="tile"><h4>Checking reports</h4><p>“These attendance numbers look too high.” A quick sanity check finds mistakes before they reach clients.</p></div>
+    <div class="tile"><h4>Workload and timelines</h4><p>Tasks × time per task ÷ people available = days needed.</p></div>
+    <div class="tile"><h4>Quick answers to seniors</h4><p>“Roughly, it will be around X, give or take Y.” A calm ballpark is often what is wanted.</p></div>
+  </div>
+  <div class="callout"><strong>Try it now</strong>Open the <a href="#workbench">calculator</a> and load “Water for a workshop”. Change participants, days and buffer, and watch how fast the range moves.</div>
+  <div class="callout warn"><strong>What comes next</strong>Case studies build on this: they use the same structured thinking, plus business judgement (what to recommend and why). Master guesstimates first, because estimation sits inside most cases.</div>
+</section>
+
+<!-- 13 PLAN -->
+<section class="sec" id="plan" data-title="7-day plan & sources">
+  <div class="kicker">Finish</div>
+  <h2>A 7-day study plan</h2>
+  <div id="planList"></div>
+
+  <h3>Sources and further reading</h3>
+  <p class="muted small">This guide’s methods follow commonly taught frameworks. Population figures are rounded from the sources below, and the example numbers in this guide are illustrations, not official statistics.</p>
+  <ul class="small">
+    <li><a href="https://www.hackingthecaseinterview.com/pages/consulting-guesstimate-questions" target="_blank" rel="noopener">Hacking the Case Interview: Consulting guesstimate questions</a></li>
+    <li><a href="https://thinkinsights.net/strategy/guesstimates" target="_blank" rel="noopener">ThinkInsights: Guesstimates framework (Clarify, Map, Calculate, Validate)</a></li>
+    <li><a href="https://www.tryexponent.com/courses/pm/estimation/intro-estimation" target="_blank" rel="noopener">Exponent: Intro to estimation questions</a></li>
+    <li><a href="https://unstop.com/blog/guesstimate-questions" target="_blank" rel="noopener">Unstop: Framework for cracking guesstimate questions</a></li>
+    <li><a href="https://iitg.ac.in/sa/caciitg/ktc/Guess-It-Matters.pdf" target="_blank" rel="noopener">IIT Guwahati: “Guess It Matters” (Indian-context practice questions)</a></li>
+    <li><a href="https://www.unfpa.org/data/world-population/IN" target="_blank" rel="noopener">UNFPA: India population data</a> and <a href="https://worldometers.info/demographics/india-demographics/" target="_blank" rel="noopener">Worldometers: India demographics</a></li>
+    <li><a href="https://managementconsulted.com/market-sizing/" target="_blank" rel="noopener">Management Consulted: Market sizing (top-down vs bottom-up)</a></li>
+  </ul>
+</section>
+
+</main>
+</div>
+<footer>Made for learning. Progress is stored only in your browser. <button class="btn ghost small" id="resetAll">Reset all progress</button></footer>
+
+<script>
+(function(){
+'use strict';
+/* ---------- helpers ---------- */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const store={
+  get(k,d){try{const v=localStorage.getItem('gfz_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('gfz_'+k,JSON.stringify(v))}catch(e){}},
+  clear(){try{Object.keys(localStorage).filter(k=>k.indexOf('gfz_')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function words(n){
+  if(!isFinite(n)||n===0)return '0';
+  const a=Math.abs(n);let s;
+  if(a>=1e7)s=(n/1e7).toFixed(2).replace(/\.?0+$/,'')+' crore';
+  else if(a>=1e5)s=(n/1e5).toFixed(2).replace(/\.?0+$/,'')+' lakh';
+  else if(a>=1e3)s=(n/1e3).toFixed(2).replace(/\.?0+$/,'')+' thousand';
+  else s=(+n.toFixed(2)).toString();
+  return s;
+}
+function intl(n){
+  const a=Math.abs(n);
+  if(a>=1e9)return (n/1e9).toFixed(2).replace(/\.?0+$/,'')+' billion';
+  if(a>=1e6)return (n/1e6).toFixed(2).replace(/\.?0+$/,'')+' million';
+  if(a>=1e3)return (n/1e3).toFixed(2).replace(/\.?0+$/,'')+' thousand';
+  return (+n.toFixed(2)).toString();
+}
+function fmtIN(n){return Math.round(n).toLocaleString('en-IN')}
+function parseVal(str){
+  if(typeof str==='number')return str;
+  const t=String(str).toLowerCase().replace(/,/g,'').trim();
+  const m=t.match(/^(-?[\d.]+)\s*(%|k|thousand|m|mn|million|lakh|lakhs|l|cr|crore|crores|b|bn|billion)?$/);
+  if(!m)return NaN;
+  let v=parseFloat(m[1]);if(isNaN(v))return NaN;
+  const u=m[2];
+  const mult={'%':0.01,k:1e3,thousand:1e3,m:1e6,mn:1e6,million:1e6,lakh:1e5,lakhs:1e5,l:1e5,cr:1e7,crore:1e7,crores:1e7,b:1e9,bn:1e9,billion:1e9};
+  return u?v*mult[u]:v;
+}
+function sig(n,d){if(!n)return 0;const p=Math.pow(10,d-1-Math.floor(Math.log10(Math.abs(n))));return Math.round(n*p)/p}
+function r1(x){const p=Math.pow(10,Math.floor(Math.log10(x)));return Math.round(x/p)*p}
+
+/* ---------- theme & menu ---------- */
+(function(){
+  const saved=store.get('theme',null);
+  const dark=saved?saved==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  $('#themeBtn').addEventListener('click',()=>{
+    const d=document.documentElement.getAttribute('data-theme')!=='dark';
+    document.documentElement.setAttribute('data-theme',d?'dark':'light');store.set('theme',d?'dark':'light');
+  });
+  $('#menuBtn').addEventListener('click',()=>{
+    const o=$('#nav').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o);
+  });
+})();
+
+/* ---------- nav & progress ---------- */
+const sections=$$('main section.sec');
+const seen=new Set(store.get('seen',[]));
+const nav=$('#nav');
+nav.innerHTML=sections.map((s,i)=>`<a href="#${s.id}" data-id="${s.id}"><span class="n">${i+1}</span>${esc(s.dataset.title)}</a>`).join('');
+nav.addEventListener('click',e=>{if(e.target.closest('a'))nav.classList.remove('open')});
+function updProg(){
+  const pct=Math.round(seen.size/sections.length*100);
+  $('#progText').textContent='Visited '+seen.size+' of '+sections.length;
+  $('#progBar').style.width=pct+'%';
+  $('.bar').setAttribute('aria-valuenow',pct);
+  $$('#nav a').forEach(a=>a.classList.toggle('seen',seen.has(a.dataset.id)));
+}
+let ticking=false;
+function onScroll(){
+  ticking=false;
+  const line=window.innerHeight*0.4;
+  let cur=sections[0],changed=false;
+  sections.forEach(s=>{
+    const r=s.getBoundingClientRect();
+    if(r.top<=line)cur=s;
+    if(r.top<window.innerHeight*0.6&&r.bottom>0&&!seen.has(s.id)){seen.add(s.id);changed=true}
+  });
+  $$('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.id===cur.id));
+  if(changed){store.set('seen',Array.from(seen));updProg()}
+}
+window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+window.addEventListener('resize',onScroll);
+updProg();onScroll();
+
+/* ---------- glossary ---------- */
+const TERMS=[
+['Guesstimate','A blend of “guess” and “estimate”: a reasoned, approximate answer to a question where exact data is not available.','How many cups of tea does Bangalore drink per day?'],
+['Fermi problem','Another name for the same idea, after physicist Enrico Fermi, who was known for quick, logical estimates.','How many piano tuners work in a city?'],
+['Clarifying question','A short question to pin down what is being asked (what, where, when, who).','“Do you mean per day or per year?”'],
+['Scope','The boundaries of the question: geography, time period, and which people or items are included.','City only, weekdays only, adults only.'],
+['Assumption','A number or fact you choose because you do not know it, stated clearly with a reason.','“I’ll assume 4 people per household.”'],
+['Driver (variable)','One of the pieces that multiply together to give your answer.','Population, share who buy, how often.'],
+['Equation / formula tree','The structure that links drivers into an answer. You write it before using numbers.','Orders = Households × % ordering × orders per week.'],
+['Segmentation','Splitting a big group into smaller groups that behave differently, so assumptions are more accurate.','Urban vs rural; age bands; income bands.'],
+['MECE','“Mutually Exclusive, Collectively Exhaustive”: groups that do not overlap and together cover everything.','Under 15 / 15–60 / above 60 is MECE.'],
+['Top-down','Start with a large total (such as population) and narrow it step by step with percentages.','India → urban → owns a car → buys one this year.'],
+['Bottom-up','Start with one small unit (one shop, one household) and scale up by the number of units.','Cups at one tea stall × number of stalls.'],
+['Demand side','Estimate from the people using or buying something (consumption).','Number of customers × purchases each.'],
+['Supply side','Estimate from the sellers or producers (capacity).','Number of shops × sales per shop.'],
+['Population approach','Start from number of people, for things each person uses.','Pens, mobile data, tea.'],
+['Household approach','Start from number of households, for things a family shares or buys once.','Cars, TVs, refrigerators, LPG cylinders.'],
+['Penetration','The percentage of a group that uses or owns something.','“60% of adults drink tea.”'],
+['Frequency','How often something happens per person or unit.','2 cups per day, 4 orders per month.'],
+['Ticket size / average order value','The typical money spent in one transaction.','₹250 per food order.'],
+['Per capita','Per person. Dividing a total by population is the quickest sanity check.','1.1 cups of tea per person per day.'],
+['Peak vs average','Peak is the busiest time; average is across the whole period. Mixing them up inflates answers.','Lunch rush vs full-day average.'],
+['Capacity utilisation','The share of maximum capacity actually used.','A 60-seat café that is 50% full on average.'],
+['Order of magnitude','The power of ten of a number. Getting this right matters most.','Lakh vs crore is a factor of 100.'],
+['Lakh / Crore','Indian units: 1 lakh = 1,00,000; 1 crore = 100 lakh = 10 million.','146 crore ≈ 1.46 billion.'],
+['Rounding','Replacing a number with a nearby friendly one to make mental maths easy, and saying so.','13.5 lakh → “about 14 lakh”.'],
+['Proxy','A related, easier-to-know quantity used to estimate something harder.','Number of tea stalls as a proxy for tea demand.'],
+['Benchmark / anchor','A figure you already know well, used to ground or compare your estimate.','India’s population, or the hours in a year.'],
+['Double counting','Counting the same person or item twice because groups overlap.','A working woman counted as both “women” and “workers”.'],
+['Sanity check','Testing whether your answer is believable by expressing it in familiar terms.','“17 cups per person a day? Too high.”'],
+['Sensitivity','How much your final answer changes when one assumption changes. High-sensitivity assumptions deserve the most thought.','Doubling cups per drinker doubles the answer.'],
+['Market size (TAM)','The total demand for a product in a defined market. Many guesstimates are market-size questions.','Annual smartphone sales in India.'],
+['Case study','A longer business problem needing structure, analysis and a recommendation. Guesstimates often appear inside one.','“Should this company open in Bangalore?”']
+];
+const known=new Set(store.get('known',[]));
+function renderTerms(){
+  const q=($('#termSearch').value||'').toLowerCase().trim();
+  const list=TERMS.filter(t=>!q||(t[0]+' '+t[1]+' '+t[2]).toLowerCase().indexOf(q)>-1);
+  $('#termGrid').innerHTML=list.map(t=>`<div class="term ${known.has(t[0])?'known':''}">
+    <h4><span>${esc(t[0])}</span><button class="known-btn" data-t="${esc(t[0])}" aria-pressed="${known.has(t[0])}">${known.has(t[0])?'✓ Got it':'Got it?'}</button></h4>
+    <p>${esc(t[1])}</p><p class="eg">e.g. ${esc(t[2])}</p></div>`).join('')||'<p class="muted">No matching term.</p>';
+  $('#termCount').textContent=known.size+' of '+TERMS.length+' marked as understood';
+}
+$('#termSearch').addEventListener('input',renderTerms);
+$('#termGrid').addEventListener('click',e=>{
+  const b=e.target.closest('.known-btn');if(!b)return;
+  const t=b.dataset.t;known.has(t)?known.delete(t):known.add(t);
+  store.set('known',Array.from(known));renderTerms();
+});
+renderTerms();
+
+/* ---------- converter ---------- */
+function renderConv(){
+  const v=parseVal($('#convIn').value);
+  if(isNaN(v)){$('#convOut').innerHTML='<span class="muted">Enter a number such as 13500000, 12 lakh or 3 cr.</span>';return}
+  $('#convOut').innerHTML=`<div class="small muted">Indian grouping</div><b>${fmtIN(v)}</b>
+    <div class="small muted" style="margin-top:6px">Indian words</div><b>${words(v)}</b>
+    <div class="small muted" style="margin-top:6px">International words</div><b>${intl(v)}</b>`;
+}
+$('#convIn').addEventListener('input',renderConv);
+$$('[data-conv]').forEach(b=>b.addEventListener('click',()=>{$('#convIn').value=b.dataset.conv;renderConv()}));
+renderConv();
+
+/* ---------- step order game ---------- */
+const STEPS=['Clarify the question','Structure: write the equation','State your assumptions','Calculate with rounded numbers','Sanity-check and give a range'];
+let stepIdx=0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function renderSteps(){
+  stepIdx=0;$('#stepMsg').textContent='';$('#stepOrdered').innerHTML='';
+  $('#stepCards').innerHTML=shuffle(STEPS).map(s=>`<button class="scard" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+}
+$('#stepCards').addEventListener('click',e=>{
+  const b=e.target.closest('.scard');if(!b||b.classList.contains('done'))return;
+  if(b.dataset.s===STEPS[stepIdx]){
+    b.classList.add('done');stepIdx++;
+    $('#stepOrdered').innerHTML=STEPS.slice(0,stepIdx).map((s,i)=>`<span class="pill easy">${i+1}. ${esc(s)}</span>`).join('');
+    $('#stepMsg').textContent=stepIdx===STEPS.length?'🎉 Perfect order. You can now say it in your own words without looking.':'Correct. What comes next?';
+  }else{
+    b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+    $('#stepMsg').textContent=stepIdx===0?'Not first. What must you know before you can even set up the problem?':'Not quite. Think about what you must have before you can do that step.';
+  }
+});
+$('#stepReset').addEventListener('click',renderSteps);
+renderSteps();
+
+/* ---------- approaches ---------- */
+const APS={
+ 'Top-down':`<p><strong>Start big, then narrow with percentages.</strong></p>
+   <div class="formula">India population → urban share → who can afford it → who buys this year</div>
+   <p><strong>Use it when</strong> population-level data is easy to recall and the product is used by a clear share of people. It is fast, and most interviewers like it as a default.</p>
+   <p class="muted small">Watch out: top-down numbers can come out optimistic, because it is easy to forget that not everyone qualifies.</p>`,
+ 'Bottom-up':`<p><strong>Start with one unit and scale up.</strong></p>
+   <div class="formula">Cups sold per stall per day × number of stalls</div>
+   <p><strong>Use it when</strong> the thing is supplied by identifiable units (shops, ATMs, buses, offices), or when you can picture one unit clearly.</p>
+   <p class="muted small">Watch out: small errors in one unit get multiplied by thousands. Do a quick top-down check at the end.</p>`,
+ 'Demand vs supply':`<p><strong>The same number from two sides.</strong></p>
+   <div class="formula">Demand: people × usage &nbsp;&nbsp;|&nbsp;&nbsp; Supply: sellers × sales per seller</div>
+   <p>Try one side to answer, then the other as a cross-check. If the two are within a factor of 2, you can be fairly confident.</p>`,
+ 'Household vs population':`<p><strong>Who is the buying unit?</strong></p>
+   <p>Things a family shares (a car, a TV, a fridge) → <strong>households</strong>: Population ÷ household size × share that owns one.</p>
+   <p>Things each person uses (a pen, mobile data, tea) → <strong>population</strong>: People × share who use × how much each.</p>
+   <p class="muted small">Picking the wrong unit is a quiet way of being off by a factor of 4 or 5.</p>`
+};
+let apCur=Object.keys(APS)[0];
+function renderAp(){
+  $('#apTabs').innerHTML=Object.keys(APS).map(k=>`<button role="tab" aria-selected="${k===apCur}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+  $('#apBody').innerHTML=APS[apCur];
+}
+$('#apTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;apCur=b.dataset.k;renderAp()});
+renderAp();
+
+/* ---------- worked example ---------- */
+let exStep=0;
+function exCalc(){
+  const p=+$('#s1').value*1e6,ad=+$('#s2').value/100,dr=+$('#s3').value/100,cu=+$('#s4').value;
+  $('#v1').textContent=(+$('#s1').value)+' million';$('#v2').textContent=$('#s2').value+'%';
+  $('#v3').textContent=$('#s3').value+'%';$('#v4').textContent=cu;
+  const r=p*ad*dr*cu;
+  $('#exRes').textContent='≈ '+words(sig(r,2));
+  $('#exWords').textContent=intl(sig(r,2))+' cups per day';
+  $('#exMath').textContent=`${intl(p)} × ${$('#s2').value}% × ${$('#s3').value}% × ${cu} = ${fmtIN(r)} cups`;
+  const per=r/p;
+  const verdict=per<0.3?'which looks low for a tea-loving country.':per>4?'which looks far too high. Time to revisit an assumption.':'which feels believable: about one cup each on an average day.';
+  $('#exSanity').innerHTML=`<strong>Per person:</strong> ${per.toFixed(1)} cups per person per day, ${verdict}`;
+  const lo=r*Math.pow(0.8,3),hi=r*Math.pow(1.2,3);
+  $('#exRange').innerHTML=`<strong>Range:</strong> if each of three assumptions could be 20% off either way, the answer lies between about <b>${words(sig(lo,2))}</b> and <b>${words(sig(hi,2))}</b> cups per day.`;
+}
+function exRender(){
+  $$('#ex .st').forEach(el=>el.classList.toggle('locked',+el.dataset.i>exStep));
+  $('#exNext').disabled=exStep>=4;
+  $('#exNext').textContent=exStep>=4?'All steps shown':'Next step →';
+}
+$('#exNext').addEventListener('click',()=>{if(exStep<4){exStep++;exRender()}});
+$('#exReset').addEventListener('click',()=>{exStep=0;exRender()});
+['s1','s2','s3','s4'].forEach(id=>$('#'+id).addEventListener('input',exCalc));
+exCalc();exRender();
+
+/* ---------- drills ---------- */
+const drill={cur:null,score:0,total:0,streak:0,best:store.get('drillBest',0)};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function newDrill(focus){
+  const type=pick(['mul','mul','pct','div']);
+  let q,ans,unit='',round='';
+  if(type==='mul'){
+    const a=pick([12,18,24,35,45,62,78,130,240]),b=pick([3,4,6,7,8,9,15,25]);
+    unit=pick(['',' lakh',' thousand']);ans=a*b;q=`${a}${unit} × ${b}`;
+    round=`Round: ≈ ${r1(a)} × ${r1(b)} = ${r1(a)*r1(b)}`;
+  }else if(type==='pct'){
+    const p=pick([5,8,12,15,18,22,35,45,60,72]),n=pick([40,85,120,250,360,480,950,1200]);
+    unit=pick(['',' lakh',' crore']);ans=n*p/100;q=`${p}% of ${n}${unit}`;
+    round=`Try: 10% of ${n} is ${n/10}, then scale to ${p}%`;
+  }else{
+    const k=pick([4,5,6,8,12,15,25]),n=pick([120,240,360,480,750,960,1500,2400]);
+    unit=pick(['',' lakh',' crore']);ans=n/k;q=`${n}${unit} ÷ ${k}`;
+    round=`Try: ${n} ÷ ${r1(k)} ≈ ${(n/r1(k)).toFixed(1)}`;
+  }
+  drill.cur={q,ans,unit,round};
+  $('#drillQ').textContent=q+' = ?';
+  $('#drillMeta').textContent=unit?`Answer in${unit} (just type the number).`:'Answer as a plain number.';
+  $('#drillIn').value='';$('#drillFb').textContent='';
+  if(focus)$('#drillIn').focus({preventScroll:true});
+  drillMeta();
+}
+function drillMeta(){
+  const m=$('#drillMeta');
+  m.textContent=(drill.cur.unit?`Answer in${drill.cur.unit}.  `:'Plain number.  ')+`Score ${drill.score}/${drill.total}  ·  Streak ${drill.streak}  ·  Best streak ${drill.best}`;
+}
+function checkDrill(){
+  const v=parseFloat($('#drillIn').value);
+  if(isNaN(v)){$('#drillFb').textContent='Type a number first.';return}
+  const c=drill.cur,err=Math.abs(v-c.ans)/Math.abs(c.ans);
+  drill.total++;
+  if(err<=0.1){drill.score++;drill.streak++;if(drill.streak>drill.best){drill.best=drill.streak;store.set('drillBest',drill.best)}
+    $('#drillFb').innerHTML=`✅ Within ${Math.round(err*100)}%. Exact: <b>${+c.ans.toFixed(2)}${c.unit}</b>.`;
+  }else{drill.streak=0;
+    $('#drillFb').innerHTML=`❌ Off by ${Math.round(err*100)}%. Exact: <b>${+c.ans.toFixed(2)}${c.unit}</b>. <span class="muted">${c.round}</span>`;
+  }
+  drillMeta();
+  setTimeout(()=>newDrill(true),1800);
+}
+$('#drillCheck').addEventListener('click',checkDrill);
+$('#drillIn').addEventListener('keydown',e=>{if(e.key==='Enter')checkDrill()});
+$('#drillSkip').addEventListener('click',()=>{drill.streak=0;newDrill(true)});
+newDrill(false);
+
+/* ---------- workbench ---------- */
+const PRESETS={
+ tea:[['Population of Bangalore','×','12m',0],['Adults as share of people','×','75%',1],['Adults who drink tea','×','60%',1],['Cups per drinker per day','×','2.5',1]],
+ water:[['Participants','×','300',0],['Days','×','2',0],['Bottles per person per day','×','3',1],['Buffer for extras','×','1.1',1]],
+ paper:[['Staff in the office','×','500',0],['Pages printed per person per day','×','20',1],['Working days per month','×','22',0],['Sheets per ream','÷','500',0]],
+ blank:[['Starting quantity','×','',0],['','×','',1]]
+};
+let wb=PRESETS.tea.map(r=>({l:r[0],op:r[1],v:r[2],u:!!r[3]}));
+function wbRender(){
+  $('#wbRows').innerHTML=wb.map((r,i)=>`<div class="wb-row" data-i="${i}">
+    <input type="text" data-f="l" value="${esc(r.l)}" placeholder="What is this number?" aria-label="Quantity name ${i+1}">
+    ${i===0?'<span class="muted small">start</span>':`<select data-f="op" aria-label="Operation ${i+1}"><option ${r.op==='×'?'selected':''}>×</option><option ${r.op==='÷'?'selected':''}>÷</option></select>`}
+    <input type="text" data-f="v" value="${esc(r.v)}" placeholder="e.g. 12m" aria-label="Value ${i+1}">
+    <input type="checkbox" data-f="u" ${r.u?'checked':''} aria-label="Unsure about this number" style="width:20px;height:20px;justify-self:center">
+    ${wb.length>1&&i>0?'<button class="x" data-del="1" aria-label="Remove step">✕</button>':'<span></span>'}
+  </div>`).join('');
+  wbCalc();
+}
+function wbCalc(){
+  const U=(+$('#wbU').value)/100;$('#wbUv').textContent='±'+$('#wbU').value+'%';
+  let r=1,lo=1,hi=1,n=0;
+  wb.forEach((row,i)=>{
+    const v=parseVal(row.v);if(isNaN(v)||v===0&&row.op==='÷'&&i>0)return;
+    const u=row.u?U:0;n++;
+    if(i===0||row.op==='×'){r*=v;lo*=v*(1-u);hi*=v*(1+u)}else{r/=v;lo/=v*(1+u);hi/=v*(1-u)}
+  });
+  if(!n){$('#wbRes').textContent='–';$('#wbWords').textContent='–';$('#wbRange').textContent='–';$('#wbPer').textContent='';return}
+  $('#wbRes').textContent='≈ '+words(sig(r,2));
+  $('#wbWords').textContent=intl(sig(r,2));
+  $('#wbRange').textContent=words(sig(lo,2))+' to '+words(sig(hi,2));
+  const base=parseVal($('#wbBase').value);
+  $('#wbPer').textContent=(!isNaN(base)&&base>0)?'= '+(+(r/base).toPrecision(3))+' per unit':'';
+}
+$('#wbRows').addEventListener('input',e=>{
+  const row=e.target.closest('.wb-row');if(!row)return;const i=+row.dataset.i,f=e.target.dataset.f;
+  wb[i][f]=f==='u'?e.target.checked:e.target.value;wbCalc();
+});
+$('#wbRows').addEventListener('click',e=>{
+  if(e.target.dataset.del){const i=+e.target.closest('.wb-row').dataset.i;wb.splice(i,1);wbRender()}
+});
+$('#wbAdd').addEventListener('click',()=>{wb.push({l:'',op:'×',v:'',u:true});wbRender()});
+$('#wbU').addEventListener('input',wbCalc);
+$('#wbBase').addEventListener('input',wbCalc);
+$$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
+  const p=PRESETS[b.dataset.preset];wb=p.map(r=>({l:r[0],op:r[1],v:r[2],u:!!r[3]}));
+  $('#wbBase').value=b.dataset.preset==='tea'?'12m':b.dataset.preset==='water'?'300':b.dataset.preset==='paper'?'500':'';
+  wbRender();
+}));
+wbRender();
+
+/* ---------- practice questions ---------- */
+const QS=[
+{id:'p1',lv:'easy',cat:'City',q:'How many cups of tea are sold at roadside tea stalls in Bangalore every day?',
+ eq:'Stalls × cups sold per stall per day',
+ hints:['Bottom-up fits: picture one stall and its busy and quiet hours.','Estimate stalls per 1,000 people or per neighbourhood, then scale to the city.','Cross-check against the earlier worked example: stalls should be only a share of all tea.'],
+ as:['Number of stalls (how did you get it?)','Cups per stall: busy hours vs slow hours','Days open per week']},
+{id:'p2',lv:'easy',cat:'City',q:'How many auto-rickshaw rides take place in Bangalore on a typical day?',
+ eq:'Autos on the road × trips per auto per day  (or)  Population × share who take an auto × rides each',
+ hints:['Try both sides: supply (autos) and demand (people).','Autos do not run 24 hours. Think about shifts and idle time.','Compare the two results; are they within a factor of 2?'],
+ as:['Number of autos and share actually working daily','Trips per auto per day','Share of residents who ride autos and how often']},
+{id:'p3',lv:'easy',cat:'India',q:'How many school notebooks are bought in India each year?',
+ eq:'School students × notebooks per student per year',
+ hints:['Segment students: primary, middle, senior.','Younger students use fewer subject notebooks.','Remember: not every child buys new ones every year.'],
+ as:['Population aged 5 to 17 and share in school','Notebooks per student by level','Share buying new each year']},
+{id:'p4',lv:'med',cat:'City',q:'How many ATMs are there in Bangalore?',
+ eq:'Population ÷ people served per ATM  (or)  Bank branches × ATMs per branch + off-site ATMs',
+ hints:['Decide: one ATM serves how many people? Think of transactions per ATM per day.','Cross-check with bottom-up: branches plus standalone ATMs.','Business districts need many more ATMs per person than residential areas.'],
+ as:['Transactions per ATM per day','Transactions per person per month (many now use UPI)','Share of cash withdrawals that happen at ATMs']},
+{id:'p5',lv:'med',cat:'India',q:'How many smartphones are sold in India each year?',
+ eq:'Smartphone users ÷ replacement cycle (years) + first-time buyers',
+ hints:['Segment: people who already have one (replacement) and people buying their first.','Replacement cycle: how many years do you keep a phone?','Households with more than one phone can double count.'],
+ as:['Population with a smartphone (age 13+)','Average years between upgrades','Share of non-users buying a first phone each year']},
+{id:'p6',lv:'med',cat:'City',q:'What is the daily revenue of an average petrol pump in Bangalore?',
+ eq:'Vehicles served per day × average litres per vehicle × price per litre',
+ hints:['Segment vehicles: two-wheelers, cars, autos and trucks fill different amounts.','Use busy hours and slow hours, not just one number.','Revenue is sales value, not profit.'],
+ as:['Vehicles per hour by type','Litres per fill by type','Current price per litre (state it as an assumption)']},
+{id:'p7',lv:'med',cat:'City',q:'How many food-delivery orders are placed in Bangalore each day?',
+ eq:'Population × share who order × orders per person per week ÷ 7',
+ hints:['Segment by income or by how often people order.','Not everyone orders: think about who has a smartphone and disposable income.','Peak dinner time is not the daily average.'],
+ as:['Share of residents who order at least monthly','Orders per active user per month','Split between weekdays and weekends']},
+{id:'p8',lv:'work',cat:'Program',q:'You are organising a 2-day training for 300 participants. How many meals and cups of tea or coffee should you plan for?',
+ eq:'Participants × days × meals per day × (1 + buffer) ; Participants × days × breaks per day × cups per person',
+ hints:['Clarify: meals included? Breakfast, lunch, snacks? Staff and trainers too?','Add a small buffer for no-shows and extras, and say what you chose.','Convert the result to cost by multiplying by price per meal.'],
+ as:['Meals included each day','Cups per person per break','Buffer percentage and reason']},
+{id:'p9',lv:'work',cat:'Program',q:'A program aims to reach 50,000 people across 100 villages in 6 months. Roughly how many field visits and staff does it need?',
+ eq:'Visits needed = People ÷ people reached per visit ; Staff = Visits ÷ visits per staff per month ÷ months',
+ hints:['Start from working days: 6 months is about 125 working days.','How many people can one visit reach (a meeting, door to door)?','Add travel time between villages.'],
+ as:['People reached per visit','Visits per staff member per day','Working days available and travel loss']},
+{id:'p10',lv:'work',cat:'Program',q:'How many sheets of paper does an office of 500 people use in a month?',
+ eq:'Staff × pages printed per person per day × working days ÷ sheets per ream',
+ hints:['Not everyone prints daily. Segment by role (admin vs others).','Sheets per ream, then reams per month.','Sanity check: pages per person per day.'],
+ as:['Share of staff who print','Pages per printing person per day','Working days per month']}
+];
+const prac=store.get('prac',{});
+let pracFilter='all';
+function pracRender(){
+  const f=pracFilter;
+  const list=QS.filter(q=>f==='all'||q.lv===f);
+  const done=QS.filter(q=>prac[q.id]&&prac[q.id].done).length;
+  $('#pracCount').textContent=done+' of '+QS.length+' attempted';
+  $('#pracFilter').innerHTML=[['all','All'],['easy','Easy'],['med','Medium'],['work','At work']].map(([k,l])=>`<button class="btn ${f===k?'':'ghost'} small" data-f="${k}">${l}</button>`).join('');
+  const lvl={easy:['Easy','easy'],med:['Medium','med'],work:['At work','work']};
+  $('#pracList').innerHTML=list.map(q=>{
+    const st=prac[q.id]||{};
+    return `<div class="q ${st.done?'done':''}" data-id="${q.id}">
+      <span class="pill ${lvl[q.lv][1]}">${lvl[q.lv][0]}</span> <span class="muted small">${esc(q.cat)}</span>
+      <h4>${esc(q.q)}</h4>
+      <textarea data-notes="1" placeholder="Write your 5 steps here: clarify, equation, assumptions, calculation, sanity check…" aria-label="Notes for ${esc(q.q)}">${esc(st.notes||'')}</textarea>
+      <div class="row" style="margin:8px 0">
+        <button class="btn ghost small" data-hint="1">Hint (${(st.hints||0)}/${q.hints.length})</button>
+        <button class="btn ghost small" data-model="1">${st.model?'Hide':'Show'} model structure</button>
+        <label class="row small"><input type="checkbox" data-done="1" ${st.done?'checked':''} style="width:18px;height:18px;accent-color:var(--accent)"> I attempted this</label>
+      </div>
+      ${(st.hints?q.hints.slice(0,st.hints).map((h,i)=>`<div class="hint"><b>Hint ${i+1}:</b> ${esc(h)}</div>`).join(''):'')}
+      ${st.model?`<div class="model"><b>Equation:</b> <span class="mono">${esc(q.eq)}</span><br><b>Assumptions to state:</b><ul style="margin:.3em 0">${q.as.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><span class="muted small">No final number is given on purpose. Check yours with a per-person or per-unit sanity test.</span></div>`:''}
+    </div>`;}).join('');
+}
+$('#pracFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pracFilter=b.dataset.f;pracRender()});
+$('#pracList').addEventListener('click',e=>{
+  const card=e.target.closest('.q');if(!card)return;const id=card.dataset.id;const q=QS.find(x=>x.id===id);
+  prac[id]=prac[id]||{};
+  if(e.target.dataset.hint){prac[id].hints=Math.min((prac[id].hints||0)+1,q.hints.length)}
+  else if(e.target.dataset.model){prac[id].model=!prac[id].model}
+  else if(e.target.dataset.done){prac[id].done=e.target.checked}
+  else return;
+  store.set('prac',prac);pracRender();
+});
+$('#pracList').addEventListener('input',e=>{
+  if(!e.target.dataset.notes)return;const id=e.target.closest('.q').dataset.id;
+  prac[id]=prac[id]||{};prac[id].notes=e.target.value;store.set('prac',prac);
+});
+const chk=store.get('chk',[false,false,false,false,false]);
+$$('[data-chk]').forEach(c=>{c.checked=!!chk[+c.dataset.chk];c.addEventListener('change',()=>{chk[+c.dataset.chk]=c.checked;store.set('chk',chk)})});
+pracRender();
+
+/* ---------- quiz ---------- */
+const QUIZ=[
+{q:'What do people asking guesstimates care about most?',o:['The exact final number','A clear, structured path with sensible assumptions','Using the most complicated formula','Finishing as fast as possible'],a:1,e:'The reasoning is what gets judged. A well-structured answer with a slightly off number beats a lucky exact number with no logic.'},
+{q:'Which of these is a bottom-up approach to “petrol pumps in Bangalore”?',o:['Population × share with vehicles ÷ vehicles per pump','India’s total fuel sales × Bangalore’s share','Cars × litres per car ÷ pump capacity','Just guess 500'],a:0,e:'Bottom-up builds from a small unit. Here the unit is “how many vehicles one pump serves”. The second option is top-down (start from a national total).'},
+{q:'3.5 crore equals how many million?',o:['3.5 million','35 million','350 million','0.35 million'],a:1,e:'1 crore = 10 million, so 3.5 crore = 35 million.'},
+{q:'Which segmentation is MECE?',o:['Students, women, working people','Urban, rural','Rich, tall, young','Teachers, men, retired'],a:1,e:'Everyone is urban or rural, and nobody is both. The other lists overlap and leave gaps.'},
+{q:'Your tea answer works out to about 17 cups per person per day. What now?',o:['Present it confidently','Round it to 20','Treat it as a red flag, find the weak assumption and fix it aloud','Switch to a different question'],a:2,e:'The sanity check exists for exactly this. Spot it, name the likely culprit (such as cups per drinker), fix it and continue.'},
+{q:'When should you state your assumptions?',o:['After the answer','Before calculating, as you use them','Never; they are obvious','Only if asked'],a:1,e:'Say each assumption and why, just as you use it. It lets the interviewer follow, and correct you early.'},
+{q:'About what is 18% of 2.3 crore?',o:['4.1 lakh','41 lakh','4.1 crore','14 lakh'],a:1,e:'2.3 crore = 230 lakh. 10% = 23 lakh, 8% ≈ 18.4 lakh, so 18% ≈ 41 lakh.'},
+{q:'Which is an example of double counting?',o:['Counting urban and rural people separately','Counting a working woman once under “women” and again under “workers”','Rounding 13.5 to 14','Using households as the unit for cars'],a:1,e:'Overlapping groups count the same person twice. Make groups mutually exclusive.'},
+{q:'You don’t know the average household size. What is best?',o:['Refuse to answer','Make a reasonable assumption (about 4 to 5), say so and move on','Ask for five different statistics','Skip that step'],a:1,e:'Estimating is the whole point. State a sensible number, explain it briefly and keep going. Ask the interviewer only if it genuinely changes your approach.'},
+{q:'Is it okay to use 1.5 billion for India’s population?',o:['Never','Yes, if you say you are rounding and it keeps the maths easy','Only for exams','Only with the exact figure'],a:1,e:'Rounding is encouraged. The key is to say it out loud, so your listener knows it is a choice.'}
+];
+let qi=0,qs=0,answered=false;
+function quizRender(){
+  const box=$('#quizBox'),end=$('#quizEnd');
+  if(qi>=QUIZ.length){
+    box.innerHTML='';end.style.display='block';
+    const best=Math.max(store.get('quizBest',0),qs);store.set('quizBest',best);
+    $('#quizScore').textContent=qs+' / '+QUIZ.length;$('#quizBest').textContent=best+' / '+QUIZ.length;
+    $('#quizMsg').textContent=qs>=9?'Excellent. Move on to timed practice questions.':qs>=7?'Good. Re-read the glossary entries for the ones you missed.':'Worth another pass through sections 1 to 4, then retry.';
+    return;
+  }
+  end.style.display='none';answered=false;
+  const q=QUIZ[qi];
+  box.innerHTML=`<p class="muted small">Question ${qi+1} of ${QUIZ.length}</p><h3 style="margin-top:0;font-family:var(--sans);font-size:1.1rem">${esc(q.q)}</h3>`+
+   q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')+'<div id="quizFb"></div>';
+}
+$('#quizBox').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(b&&!answered){
+    answered=true;const q=QUIZ[qi],i=+b.dataset.i;
+    $$('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('right')});
+    if(i===q.a)qs++;else b.classList.add('wrong');
+    $('#quizFb').innerHTML=`<div class="fb"><b>${i===q.a?'Correct.':'Not quite.'}</b> ${esc(q.e)}</div><button class="btn small" id="quizNext" style="margin-top:10px">${qi===QUIZ.length-1?'See score':'Next question'}</button>`;
+    return;
+  }
+  if(e.target.id==='quizNext'){qi++;quizRender()}
+});
+$('#quizRetry').addEventListener('click',()=>{qi=0;qs=0;quizRender();$('#quiz').scrollIntoView()});
+quizRender();
+
+/* ---------- script copy ---------- */
+$('#copyScript').addEventListener('click',()=>{
+  const t=$('#script').textContent;
+  const done=()=>{$('#copyMsg').textContent='Copied.';setTimeout(()=>$('#copyMsg').textContent='',2000)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>{$('#copyMsg').textContent='Select the text and copy manually.'})}
+  else{$('#copyMsg').textContent='Select the text and copy manually.'}
+});
+
+/* ---------- plan ---------- */
+const PLAN=[
+['Day 1','Read “Start here” and the glossary. Mark the terms you already know. Do the converter until lakh and crore feel natural.'],
+['Day 2','Number toolkit and 10 minutes of mental-maths drills. Learn the reference numbers.'],
+['Day 3','The 5-step framework, plus the step-order game. Walk through the tea example and change each slider.'],
+['Day 4','Approaches and segmentation. Solve practice questions 1 and 2 using the 5 steps, both top-down and bottom-up.'],
+['Day 5','Practice questions 3 to 6. Use the calculator to add ranges to each.'],
+['Day 6','At-work questions 8 to 10, then the self-check quiz. Speak one answer aloud using the script, ideally to a friend.'],
+['Day 7','Redo your weakest question without hints. Retake the quiz. Time yourself: aim for 5 to 7 minutes per question.']
+];
+const planDone=store.get('plan',[]);
+$('#planList').innerHTML=PLAN.map((p,i)=>`<div class="check"><input type="checkbox" id="pl${i}" data-p="${i}" ${planDone.indexOf(i)>-1?'checked':''}><label for="pl${i}"><b>${p[0]}:</b> ${esc(p[1])}</label></div>`).join('');
+$('#planList').addEventListener('change',e=>{
+  const i=+e.target.dataset.p;if(isNaN(i))return;
+  const s=new Set(store.get('plan',[]));e.target.checked?s.add(i):s.delete(i);store.set('plan',Array.from(s));
+});
+
+/* ---------- reset ---------- */
+$('#resetAll').addEventListener('click',()=>{
+  if(confirm('Reset all saved progress, notes and quiz scores on this device?')){store.clear();location.reload()}
+});
+})();
+</script>
+</body>
+</html>
